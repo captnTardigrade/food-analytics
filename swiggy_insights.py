@@ -4,7 +4,6 @@ from typing import List
 from tqdm import tqdm
 import re
 
-
 def clean_price(price_str: str) -> float:
     """Extracts numeric value from strings like '₹ 460.00' or '- ₹ 150.00'."""
     if not price_str:
@@ -219,7 +218,7 @@ def receipts_to_dataframe(receipts: List[ReceiptData]):
             "restaurant_address": receipt.restaurant_address,
             "delivery_partner": receipt.delivery_partner,
             "num_items": len(receipt.items),
-            "item_names": ", ".join(item.name for item in receipt.items),
+            "item_names": "--- ".join(item.name for item in receipt.items),
             "subtotal": receipt.subtotal,
             "taxes": receipt.taxes,
             "delivery_charge": receipt.delivery_charge,

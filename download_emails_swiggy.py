@@ -2,10 +2,14 @@ import imaplib
 import email
 import os
 from email.header import decode_header
+from dotenv import load_dotenv
+from tqdm import tqdm
+
+load_dotenv()
 
 # --- CONFIGURATION ---
 IMAP_SERVER = "imap.gmail.com"
-EMAIL_USER = os.getenv("EMAIL_US    ER")
+EMAIL_USER = os.getenv("EMAIL_USER")
 EMAIL_PASS = os.getenv("EMAIL_PASS")
 TARGET_SENDER = os.getenv("SWIGGY_SENDER")
 SAVE_FOLDER = os.getenv("DOWNLOAD_FOLDER")
@@ -40,6 +44,7 @@ def get_html_body(msg):
     return html_content
 
 def main():
+    print("Downloading Swiggy Emails")
     downloads_path = os.path.join(SAVE_FOLDER, "swiggy")
     if not os.path.exists(downloads_path):
         os.makedirs(downloads_path)
@@ -60,7 +65,7 @@ def main():
         email_ids = messages[0].split()
         print(f"Found {len(email_ids)} emails.")
 
-        for num in email_ids:
+        for num in tqdm(email_ids):
             # 3. Fetch the email content
             # (RFC822 fetches the whole email standard format)
             status, data = mail.fetch(num, "(RFC822)")

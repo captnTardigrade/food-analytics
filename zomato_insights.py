@@ -362,7 +362,7 @@ def receipts_to_dataframe(receipts: List[ReceiptData]):
             "restaurant_address": receipt.restaurant_address,
             "delivery_partner": receipt.delivery_partner,
             "num_items": len(receipt.items),
-            "item_names": ", ".join(item.name for item in receipt.items),
+            "item_names": "--- ".join(item.name for item in receipt.items),
             "subtotal": receipt.subtotal,
             "taxes": receipt.taxes,
             "delivery_charge": receipt.delivery_charge,

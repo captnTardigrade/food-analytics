@@ -3,12 +3,15 @@ import email
 import os
 from dotenv import load_dotenv
 from email.header import decode_header
+from tqdm import tqdm
+
+load_dotenv()
 
 # --- CONFIGURATION ---
 EMAIL_USER = os.getenv("EMAIL_USER")
 EMAIL_PASS = os.getenv("EMAIL_PASS")  # Use App Password, NOT regular password
 TARGET_SENDER = os.getenv("ZOMATO_SENDER")
-DOWNLOAD_FOLDER = os.getenv("ZOMATO_DOWNLOAD_FOLDER")
+DOWNLOAD_FOLDER = os.getenv("DOWNLOAD_FOLDER")
 
 def clean_filename(filename):
     """
@@ -30,6 +33,7 @@ def clean_filename(filename):
     return "".join(c for c in filename if c.isalnum() or c in (' ', '.', '_', '-')).strip()
 
 def download_attachments():
+    print("Downloading Zomato Receipts")
     # Create the download folder if it doesn't exist
     downloads_path = os.path.join(DOWNLOAD_FOLDER, "zomato")
     if not os.path.exists(downloads_path):
@@ -55,7 +59,7 @@ def download_attachments():
         print(f"Found {len(email_ids)} emails from {TARGET_SENDER}. Processing...")
 
         # 4. Iterate through emails (Newest to Oldest)
-        for email_id in reversed(email_ids):
+        for email_id in tqdm(reversed(email_ids)):
             # Fetch the email body (RFC822)
             res, msg_data = mail.fetch(email_id, "(RFC822)")
             
