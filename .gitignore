@@ -1,0 +1,9 @@
+__pycache__/**
+.venv
+*.xlsx
+test.ipynb
+outputs/**
+swiggy/**
+zomato/**
+.env
+swiggy_emails_imap_html_downloads/**

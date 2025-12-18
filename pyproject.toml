@@ -1,0 +1,13 @@
+[project]
+name = "food-scripts"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "beautifulsoup4>=4.14.3",
+    "dotenv>=0.9.9",
+    "pandas>=2.3.3",
+    "pdfplumber>=0.11.8",
+    "tqdm>=4.67.1",
+]
